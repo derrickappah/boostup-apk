@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">BoostUp GH</string>
+    <string name="tagline">Social Media Growth Panel</string>
+    <string name="nav_order">Order</string>
+    <string name="nav_orders">History</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_support">Support</string>
+    <string name="nav_admin">Admin</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_add_funds">Add Funds</string>
+    <string name="action_place_order">Place Order</string>
+    <string name="action_submit_mass_order">Submit Mass Order</string>
+    <string name="action_sync_status">Sync Live Status</string>
+    <string name="action_cancel_order">Cancel Order</string>
+    <string name="action_request_refill">Request Refill</string>
+    <string name="action_retry">Retry</string>
+    <string name="error_invalid_server_url">Enter a valid HTTPS server URL (e.g. https://boostupgh.com).</string>
+    <string name="error_corrupted_tiktok_link">Corrupted TikTok link detected. Reopen TikTok and copy the link again.</string>
+</resources>

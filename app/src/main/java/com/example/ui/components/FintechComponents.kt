@@ -1,0 +1,810 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.SettingsBrightness
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Send
+import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.ThumbUp
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import com.example.data.model.ThemeMode
+import com.example.ui.theme.LocalFintechColors
+import com.example.ui.theme.PastelTileColors
+import com.example.ui.theme.TabularMoneyStyle
+import com.example.ui.theme.TabularMonoSmallStyle
+
+@Composable
+fun BoostUpLogoMark(
+    size: Dp = 56.dp,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(semantics.heroStart, semantics.heroEnd)
+                )
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Bolt,
+            contentDescription = "BoostUp GH emblem",
+            tint = Color.White,
+            modifier = Modifier.size(size * 0.56f)
+        )
+    }
+}
+
+/**
+ * Clean borderless soft-filled input matching the attached design sheet (label above field).
+ */
+@Composable
+fun LoopInputField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    leadingIcon: ImageVector? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    singleLine: Boolean = true,
+    minLines: Int = 1,
+    maxLines: Int = if (singleLine) 1 else 6,
+    fieldTestTag: String? = null
+) {
+    val semantics = LocalFintechColors.current
+    Column(modifier = modifier.fillMaxWidth()) {
+        if (label.isNotBlank()) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(bottom = 7.dp, start = 2.dp)
+            )
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = {
+                if (placeholder.isNotBlank()) {
+                    Text(
+                        text = placeholder,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            leadingIcon = leadingIcon?.let { icon ->
+                {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            },
+            trailingIcon = trailingContent,
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            singleLine = singleLine,
+            minLines = minLines,
+            maxLines = maxLines,
+            shape = RoundedCornerShape(14.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = semantics.inputFill,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = Color.Transparent,
+                cursorColor = MaterialTheme.colorScheme.primary
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (fieldTestTag != null) Modifier.testTag(fieldTestTag) else Modifier)
+        )
+    }
+}
+
+/**
+ * Signature electric-violet full-pill CTA button matching the design sheet.
+ */
+@Composable
+fun LoopPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    showArrowBadge: Boolean = false
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled && !loading,
+        shape = RoundedCornerShape(999.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = Color.White,
+            disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.42f),
+            disabledContentColor = Color.White.copy(alpha = 0.85f)
+        ),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(54.dp)
+    ) {
+        if (loading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(20.dp),
+                strokeWidth = 2.dp,
+                color = Color.White
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+        } else if (showArrowBadge) {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(Color.White),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White
+        )
+    }
+}
+
+/**
+ * Soft borderless grouped container (replaces heavy bordered boxes).
+ */
+@Composable
+fun FintechCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    containerColor: Color = LocalFintechColors.current.subtleSurface,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    if (onClick != null) {
+        Card(
+            onClick = onClick,
+            modifier = modifier,
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = containerColor),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), content = content)
+        }
+    } else {
+        Card(
+            modifier = modifier,
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = containerColor),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), content = content)
+        }
+    }
+}
+
+/**
+ * Signature glowing diagonal electric-violet gradient Balance Card from Row 3 Col 2.
+ */
+@Composable
+fun PurpleBalanceCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val semantics = LocalFintechColors.current
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(semantics.heroStart, semantics.heroMid, semantics.heroEnd)
+                )
+            )
+            .drawBehind {
+                drawCircle(
+                    color = Color.White.copy(alpha = 0.12f),
+                    radius = size.height * 0.65f,
+                    center = Offset(size.width * 0.92f, size.height * 0.14f)
+                )
+                drawCircle(
+                    color = Color(0xFF34D399).copy(alpha = 0.14f),
+                    radius = size.height * 0.45f,
+                    center = Offset(size.width * 0.10f, size.height * 0.98f)
+                )
+            }
+            .padding(22.dp)
+    ) {
+        Column(content = content)
+    }
+}
+
+@Composable
+fun PastelIconBox(
+    icon: ImageVector,
+    colors: PastelTileColors,
+    size: Dp = 46.dp,
+    cornerRadius: Dp = 14.dp,
+    contentDescription: String? = null,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(RoundedCornerShape(cornerRadius))
+            .background(colors.bg),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = colors.fg,
+            modifier = Modifier.size(size * 0.48f)
+        )
+    }
+}
+
+@Composable
+fun OperationPastelTile(
+    label: String,
+    icon: ImageVector,
+    colors: PastelTileColors,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 4.dp, horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        PastelIconBox(
+            icon = icon,
+            colors = colors,
+            size = 54.dp,
+            cornerRadius = 16.dp,
+            contentDescription = label
+        )
+        Spacer(modifier = Modifier.height(7.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+fun platformVisuals(platform: String): Pair<ImageVector, PastelTileColors> {
+    val s = LocalFintechColors.current
+    val p = platform.lowercase()
+    return when {
+        "tiktok" in p -> Icons.Rounded.MusicNote to s.pastelViolet
+        "insta" in p -> Icons.Rounded.CameraAlt to s.pastelRose
+        "youtube" in p || "yt" in p -> Icons.Rounded.PlayArrow to s.pastelPeach
+        "face" in p || "fb" in p -> Icons.Rounded.ThumbUp to s.pastelSky
+        "tele" in p || "tg" in p -> Icons.Rounded.Send to s.pastelCyan
+        "twitter" in p || p == "x" || "x " in p -> Icons.Rounded.Tag to s.pastelMint
+        else -> Icons.Rounded.Public to s.pastelViolet
+    }
+}
+
+@Composable
+fun AmountPill(
+    text: String,
+    isPositive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(999.dp),
+        color = if (isPositive) semantics.successContainer else semantics.dangerContainer
+    ) {
+        Text(
+            text = text,
+            style = TabularMoneyStyle,
+            color = if (isPositive) semantics.success else semantics.danger,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+fun StatusPill(
+    status: String,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    val normalized = status.lowercase().trim()
+    val (bg, fg) = when {
+        normalized in setOf("completed", "approved", "success", "paid", "active", "answered", "resolved") ->
+            semantics.successContainer to semantics.success
+        normalized in setOf("pending", "processing", "partial", "open", "awaiting") ->
+            semantics.warningContainer to semantics.warning
+        normalized in setOf("in progress", "in_progress", "running") ->
+            semantics.infoContainer to semantics.info
+        normalized in setOf("canceled", "cancelled", "failed", "rejected", "refunded", "closed", "banned") ->
+            semantics.dangerContainer to semantics.danger
+        else ->
+            semantics.subtleSurface to MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(999.dp),
+        color = bg
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(fg)
+            )
+            Text(
+                text = status.replace("_", " ").replaceFirstChar { it.uppercase() },
+                style = MaterialTheme.typography.labelSmall,
+                color = fg,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+fun PlatformTag(
+    platform: String,
+    modifier: Modifier = Modifier
+) {
+    val (_, pastel) = platformVisuals(platform)
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(999.dp),
+        color = pastel.bg
+    ) {
+        Text(
+            text = platform.ifBlank { "SMM" },
+            style = MaterialTheme.typography.labelSmall,
+            color = pastel.fg,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+fun SectionHeader(
+    title: String,
+    subtitle: String? = null,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (actionLabel != null && onAction != null) {
+            Surface(
+                onClick = onAction,
+                shape = RoundedCornerShape(999.dp),
+                color = MaterialTheme.colorScheme.primaryContainer
+            ) {
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Centered white "Done!" Completion Modal inspired by Row 3 Col 4 & Row 4 Col 4 of the design sheet.
+ */
+@Composable
+fun CompletionModalDialog(
+    title: String,
+    message: String,
+    buttonLabel: String = "Back to Home",
+    onDismiss: () -> Unit
+) {
+    val semantics = LocalFintechColors.current
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(CircleShape)
+                        .background(semantics.pastelViolet.bg),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = "Success",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Done!",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(22.dp))
+                LoopPrimaryButton(
+                    text = buttonLabel,
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("completion_modal_done_button")
+                )
+            }
+        }
+    }
+}
+
+data class DonutSegment(
+    val value: Float,
+    val color: Color
+)
+
+/**
+ * Clean multi-segment Donut Chart modeled on Row 5 Col 4 of the design sheet.
+ */
+@Composable
+fun LoopDonutChart(
+    centerValue: String,
+    centerLabel: String,
+    segments: List<DonutSegment>,
+    modifier: Modifier = Modifier
+) {
+    val trackColor = LocalFintechColors.current.subtleSurface
+    Box(
+        modifier = modifier.size(184.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(176.dp)) {
+            val strokeWidth = 24.dp.toPx()
+            val inset = strokeWidth / 2f
+            val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
+            val topLeft = Offset(inset, inset)
+
+            drawArc(
+                color = trackColor,
+                startAngle = 0f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeWidth)
+            )
+
+            val total = segments.sumOf { it.value.toDouble() }.toFloat().coerceAtLeast(1f)
+            var startAngle = -90f
+            segments.filter { it.value > 0f }.forEach { seg ->
+                val sweep = (seg.value / total) * 360f
+                drawArc(
+                    color = seg.color,
+                    startAngle = startAngle,
+                    sweepAngle = (sweep - 2f).coerceAtLeast(4f),
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
+                )
+                startAngle += sweep
+            }
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = centerValue,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = centerLabel,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+fun EmptyStateCard(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    FintechCard(modifier = modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            PastelIconBox(
+                icon = icon,
+                colors = semantics.pastelViolet,
+                size = 56.dp,
+                cornerRadius = 18.dp,
+                contentDescription = title
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            if (actionLabel != null && onAction != null) {
+                Spacer(modifier = Modifier.height(16.dp))
+                LoopPrimaryButton(
+                    text = actionLabel,
+                    onClick = onAction,
+                    modifier = Modifier.fillMaxWidth(0.7f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ErrorBanner(
+    message: String,
+    onRetry: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = semantics.dangerContainer
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.ErrorOutline,
+                contentDescription = "Error",
+                tint = semantics.danger,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodySmall,
+                color = semantics.danger,
+                modifier = Modifier.weight(1f)
+            )
+            if (onRetry != null) {
+                IconButton(
+                    onClick = onRetry,
+                    modifier = Modifier.minimumInteractiveComponentSize()
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Refresh,
+                        contentDescription = "Retry",
+                        tint = semantics.danger
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun PresetPill(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val semantics = LocalFintechColors.current
+    Surface(
+        onClick = onClick,
+        modifier = modifier.height(38.dp),
+        shape = RoundedCornerShape(999.dp),
+        color = if (selected) MaterialTheme.colorScheme.primary else semantics.pastelViolet.bg,
+        border = if (selected) null else BorderStroke(0.dp, Color.Transparent)
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (selected) Color.White else MaterialTheme.colorScheme.primary,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+fun ThemeCycleButton(
+    themeMode: ThemeMode,
+    onCycleTheme: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val (icon, label) = when (themeMode) {
+        ThemeMode.SYSTEM -> Icons.Outlined.SettingsBrightness to "Theme: System"
+        ThemeMode.LIGHT -> Icons.Outlined.LightMode to "Theme: Light"
+        ThemeMode.DARK -> Icons.Outlined.DarkMode to "Theme: Dark"
+    }
+    val semantics = LocalFintechColors.current
+    Surface(
+        onClick = onCycleTheme,
+        shape = CircleShape,
+        color = semantics.subtleSurface,
+        modifier = modifier
+            .size(40.dp)
+            .testTag("theme_toggle_button")
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(19.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun QuietRefCode(text: String) {
+    Text(
+        text = text,
+        style = TabularMonoSmallStyle,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}

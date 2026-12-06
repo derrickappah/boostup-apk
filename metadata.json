@@ -1,0 +1,6 @@
+{
+  "name": "BoostUp GH",
+  "description": "Native Android SMM Panel for BoostUp GH — browse social growth services, place single, promo, drip-feed and mass orders, track live delivery status, top up GH₵ balance via web checkout, chat with support, and manage admin operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
