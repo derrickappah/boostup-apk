@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,13 +43,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.model.PaymentGatewayOption
 import com.example.data.network.SecurityValidators
 import com.example.ui.components.AmountPill
@@ -120,7 +126,7 @@ fun WalletScreen(
                 modifier = Modifier
                     .widthIn(max = 680.dp)
                     .fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 110.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 // Clean Editorial Wallet Header
@@ -215,23 +221,78 @@ fun WalletScreen(
                     }
                 }
 
-                // Row 5 Col 2 "Top Up to Card" Style Inline Gateway & Preset Amount Selector!
+                // Row 5 Col 1 & 2 "Top Up" Visual Banner + Floating Gateway Selector
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(0.75.dp, semantics.cardBorder),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .shadow(
+                                    elevation = 12.dp,
+                                    shape = RoundedCornerShape(20.dp),
+                                    ambientColor = Color(0x146C4DF6),
+                                    spotColor = Color(0x1E6C4DF6)
+                                )
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.img_loop_wallet_topup_1796534769844),
+                                    contentDescription = "Instant wallet top-up illustration",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .width(108.dp)
+                                        .height(64.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Instant Top Up",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = "Fund via Mobile Money or card. Balance syncs automatically on return.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 2
+                                    )
+                                }
+                            }
+                        }
+
                         Text(
                             text = "Select Payment Gateway",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             items(gateways, key = { it.id }) { gw ->
                                 val chosen = gw.id == selectedGateway?.id
                                 Surface(
                                     onClick = { selectedGatewayId = gw.id },
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = if (chosen) semantics.pastelViolet.bg else semantics.subtleSurface,
-                                    border = if (chosen) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
-                                    modifier = Modifier.width(156.dp)
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = if (chosen) semantics.pastelViolet.bg else MaterialTheme.colorScheme.surface,
+                                    border = BorderStroke(
+                                        width = if (chosen) 1.5.dp else 0.75.dp,
+                                        color = if (chosen) MaterialTheme.colorScheme.primary else semantics.cardBorder
+                                    ),
+                                    modifier = Modifier
+                                        .width(156.dp)
+                                        .shadow(
+                                            elevation = if (chosen) 12.dp else 8.dp,
+                                            shape = RoundedCornerShape(18.dp),
+                                            ambientColor = Color(0x146C4DF6),
+                                            spotColor = Color(0x1C6C4DF6)
+                                        )
                                 ) {
                                     Column(modifier = Modifier.padding(14.dp)) {
                                         Row(

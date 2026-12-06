@@ -60,10 +60,9 @@ import com.example.data.network.SecurityValidators
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.ErrorBanner
 import com.example.ui.components.LoopInputField
-import com.example.ui.components.PastelIconBox
+import com.example.ui.components.PlatformIconBadge
 import com.example.ui.components.PresetPill
 import com.example.ui.components.StatusPill
-import com.example.ui.components.platformVisuals
 import com.example.ui.theme.LocalFintechColors
 import com.example.ui.theme.TabularMoneyStyle
 import com.example.ui.theme.TabularMonoSmallStyle
@@ -117,7 +116,7 @@ fun OrdersHistoryScreen(
                 modifier = Modifier
                     .widthIn(max = 680.dp)
                     .fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 110.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // Clean Editorial Inline Header
@@ -225,9 +224,8 @@ fun OrdersHistoryScreen(
                     }
                 }
 
-                // Clean Borderless Statement Rows (Zero nested box clutter!)
+                // Clean Borderless Statement Rows with Authentic Brand Glyphs
                 items(filteredOrders, key = { it.id }) { order ->
-                    val (icon, pastel) = platformVisuals(order.displayPlatform)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -238,15 +236,13 @@ fun OrdersHistoryScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 8.dp),
+                                .padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            PastelIconBox(
-                                icon = icon,
-                                colors = pastel,
+                            PlatformIconBadge(
+                                platform = order.displayPlatform,
                                 size = 46.dp,
-                                cornerRadius = 15.dp,
-                                contentDescription = order.displayPlatform
+                                cornerRadius = 15.dp
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {

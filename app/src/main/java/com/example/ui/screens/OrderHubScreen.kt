@@ -74,11 +74,12 @@ import com.example.ui.components.CompletionModalDialog
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.ErrorBanner
 import com.example.ui.components.FintechCard
+import com.example.ui.components.FloatingWhiteCard
 import com.example.ui.components.LoopInputField
 import com.example.ui.components.LoopPrimaryButton
 import com.example.ui.components.PastelIconBox
+import com.example.ui.components.PlatformIconBadge
 import com.example.ui.components.PresetPill
-import com.example.ui.components.platformVisuals
 import com.example.ui.theme.LocalFintechColors
 import com.example.ui.theme.TabularMoneyCenterStyle
 import com.example.ui.theme.TabularMoneyStyle
@@ -300,19 +301,17 @@ fun OrderHubScreen(
                             onAction = onRefreshCatalog
                         )
                     } else {
-                        val (platIcon, platPastel) = platformVisuals(selectedService.platform)
-
-                        // Service Selector Row (Row 3 Col 3 "Send Via" style!)
+                        // Service Selector Row (Row 3 Col 3 "Send Via" tactile white floating card!)
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = "Selected Service",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            Surface(
+                            FloatingWhiteCard(
                                 onClick = { showServiceSheet = true },
-                                shape = RoundedCornerShape(18.dp),
-                                color = semantics.subtleSurface,
+                                cornerRadius = 18.dp,
+                                shadowDp = 12.dp,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("service_picker_card")
@@ -323,9 +322,8 @@ fun OrderHubScreen(
                                         .padding(14.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    PastelIconBox(
-                                        icon = platIcon,
-                                        colors = platPastel,
+                                    PlatformIconBadge(
+                                        platform = selectedService.platform,
                                         size = 46.dp,
                                         cornerRadius = 14.dp
                                     )
@@ -555,19 +553,22 @@ fun OrderHubScreen(
                         )
                     } else {
                         state.promoPackages.forEach { promo ->
-                            val (icon, pastel) = platformVisuals(promo.platform ?: "Promo")
-                            FintechCard(
+                            FloatingWhiteCard(
                                 onClick = {
                                     activePromo = promo
                                     promoLinkInput = ""
                                 },
+                                cornerRadius = 18.dp,
+                                shadowDp = 10.dp,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    PastelIconBox(icon = icon, colors = pastel, size = 48.dp, cornerRadius = 15.dp)
+                                    PlatformIconBadge(platform = promo.platform ?: "Promo", size = 48.dp, cornerRadius = 15.dp)
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(promo.name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
@@ -739,7 +740,6 @@ fun OrderHubScreen(
                         .heightIn(max = 430.dp)
                 ) {
                     items(sheetResults, key = { it.id }) { svc ->
-                        val (icon, pastel) = platformVisuals(svc.platform)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -753,7 +753,7 @@ fun OrderHubScreen(
                                 .padding(vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            PastelIconBox(icon = icon, colors = pastel, size = 42.dp, cornerRadius = 13.dp)
+                            PlatformIconBadge(platform = svc.platform, size = 42.dp, cornerRadius = 13.dp)
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(

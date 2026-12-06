@@ -386,7 +386,13 @@ private fun LoopBottomDock(
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(
+                elevation = 18.dp,
+                ambientColor = Color(0x146C4DF6),
+                spotColor = Color(0x1C6C4DF6)
+            )
     ) {
         Column(
             modifier = Modifier

@@ -71,10 +71,10 @@ import com.example.ui.components.LoopDonutChart
 import com.example.ui.components.LoopInputField
 import com.example.ui.components.LoopPrimaryButton
 import com.example.ui.components.PastelIconBox
+import com.example.ui.components.PlatformIconBadge
 import com.example.ui.components.PlatformTag
 import com.example.ui.components.PresetPill
 import com.example.ui.components.StatusPill
-import com.example.ui.components.platformVisuals
 import com.example.ui.theme.LocalFintechColors
 import com.example.ui.theme.PastelTileColors
 import com.example.ui.theme.TabularMoneyStyle
@@ -329,7 +329,6 @@ fun AdminDashboardScreen(
                             }
                         }
                         items(state.adminOrders, key = { it.id }) { order ->
-                            val (icon, pastel) = platformVisuals(order.displayPlatform)
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 Row(
                                     modifier = Modifier
@@ -337,9 +336,8 @@ fun AdminDashboardScreen(
                                         .padding(vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    PastelIconBox(
-                                        icon = icon,
-                                        colors = pastel,
+                                    PlatformIconBadge(
+                                        platform = order.displayPlatform,
                                         size = 44.dp,
                                         cornerRadius = 14.dp
                                     )

@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,9 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.SettingsBrightness
-import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -52,14 +51,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -67,6 +71,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.R
 import com.example.data.model.ThemeMode
 import com.example.ui.theme.LocalFintechColors
 import com.example.ui.theme.PastelTileColors
@@ -76,31 +81,44 @@ import com.example.ui.theme.TabularMonoSmallStyle
 @Composable
 fun BoostUpLogoMark(
     size: Dp = 56.dp,
+    inverted: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val semantics = LocalFintechColors.current
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(RoundedCornerShape(18.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(semantics.heroStart, semantics.heroEnd)
+    if (inverted) {
+        Box(
+            modifier = modifier
+                .size(size)
+                .shadow(
+                    elevation = 14.dp,
+                    shape = RoundedCornerShape(18.dp),
+                    ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
+                    spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.38f)
                 )
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.Bolt,
-            contentDescription = "BoostUp GH emblem",
-            tint = Color.White,
-            modifier = Modifier.size(size * 0.56f)
-        )
+                .clip(RoundedCornerShape(18.dp))
+                .background(
+                    Brush.linearGradient(listOf(semantics.heroStart, semantics.heroEnd))
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            BoostUpLoopMonogram(color = Color.White, size = size * 0.62f)
+        }
+    } else {
+        Box(
+            modifier = modifier.size(size),
+            contentAlignment = Alignment.Center
+        ) {
+            BoostUpLoopMonogram(
+                color = MaterialTheme.colorScheme.primary,
+                size = size * 0.82f
+            )
+        }
     }
 }
 
 /**
- * Clean borderless soft-filled input matching the attached design sheet (label above field).
+ * Tactile Loop-styled input field with clean label above, soft light fill unfocused,
+ * and crisp electric-violet border + pure-white lift on focus.
  */
 @Composable
 fun LoopInputField(
@@ -125,12 +143,15 @@ fun LoopInputField(
                 text = label,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(bottom = 7.dp, start = 2.dp)
+                modifier = Modifier.padding(bottom = 8.dp, start = 2.dp)
             )
         }
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onSurface
+            ),
             placeholder = {
                 if (placeholder.isNotBlank()) {
                     Text(
@@ -145,7 +166,7 @@ fun LoopInputField(
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -161,7 +182,7 @@ fun LoopInputField(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                 unfocusedContainerColor = semantics.inputFill,
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = Color.Transparent,
+                unfocusedBorderColor = semantics.cardBorder,
                 cursorColor = MaterialTheme.colorScheme.primary
             ),
             modifier = Modifier
@@ -172,7 +193,7 @@ fun LoopInputField(
 }
 
 /**
- * Signature electric-violet full-pill CTA button matching the design sheet.
+ * Tactile electric-violet full-pill CTA button with soft purple glow shadow matching the design sheet.
  */
 @Composable
 fun LoopPrimaryButton(
@@ -183,6 +204,7 @@ fun LoopPrimaryButton(
     loading: Boolean = false,
     showArrowBadge: Boolean = false
 ) {
+    val glowColor = MaterialTheme.colorScheme.primary
     Button(
         onClick = onClick,
         enabled = enabled && !loading,
@@ -197,6 +219,18 @@ fun LoopPrimaryButton(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
+            .then(
+                if (enabled && !loading) {
+                    Modifier.shadow(
+                        elevation = 14.dp,
+                        shape = RoundedCornerShape(999.dp),
+                        ambientColor = glowColor.copy(alpha = 0.28f),
+                        spotColor = glowColor.copy(alpha = 0.42f)
+                    )
+                } else {
+                    Modifier
+                }
+            )
     ) {
         if (loading) {
             CircularProgressIndicator(
@@ -208,7 +242,7 @@ fun LoopPrimaryButton(
         } else if (showArrowBadge) {
             Box(
                 modifier = Modifier
-                    .size(28.dp)
+                    .size(30.dp)
                     .clip(CircleShape)
                     .background(Color.White),
                 contentAlignment = Alignment.Center
@@ -225,14 +259,55 @@ fun LoopPrimaryButton(
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             color = Color.White
         )
     }
 }
 
 /**
- * Soft borderless grouped container (replaces heavy bordered boxes).
+ * Pure floating tactile card with soft diffused indigo-tinted shadow (exact Loop Row 3/4 feel).
+ */
+@Composable
+fun FloatingWhiteCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    cornerRadius: Dp = 20.dp,
+    shadowDp: Dp = 14.dp,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val semantics = LocalFintechColors.current
+    val shape = RoundedCornerShape(cornerRadius)
+    val shadowModifier = modifier.shadow(
+        elevation = shadowDp,
+        shape = shape,
+        ambientColor = Color(0x166C4DF6),
+        spotColor = Color(0x1E6C4DF6)
+    )
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            modifier = shadowModifier,
+            shape = shape,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.75.dp, semantics.cardBorder)
+        ) {
+            Column(content = content)
+        }
+    } else {
+        Surface(
+            modifier = shadowModifier,
+            shape = shape,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.75.dp, semantics.cardBorder)
+        ) {
+            Column(content = content)
+        }
+    }
+}
+
+/**
+ * Soft grouped container for secondary panels.
  */
 @Composable
 fun FintechCard(
@@ -264,34 +339,103 @@ fun FintechCard(
 }
 
 /**
- * Signature glowing diagonal electric-violet gradient Balance Card from Row 3 Col 2.
+ * Signature glowing diagonal gradient fintech Balance Card with realistic sweeping glass waves,
+ * metallic EMV chip accent, and diffused color shadow matching Row 3 Col 2 of the design sheet.
  */
 @Composable
 fun PurpleBalanceCard(
     modifier: Modifier = Modifier,
+    gradientColors: List<Color>? = null,
+    glowColor: Color? = null,
+    showChip: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val semantics = LocalFintechColors.current
+    val colors = gradientColors ?: listOf(semantics.heroStart, semantics.heroMid, semantics.heroEnd)
+    val shadowSpot = glowColor ?: semantics.heroMid
+    val shape = RoundedCornerShape(24.dp)
+
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .shadow(
+                elevation = 20.dp,
+                shape = shape,
+                ambientColor = shadowSpot.copy(alpha = 0.28f),
+                spotColor = shadowSpot.copy(alpha = 0.45f)
+            )
+            .clip(shape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(semantics.heroStart, semantics.heroMid, semantics.heroEnd)
+                    colors = colors,
+                    start = Offset(0f, 0f),
+                    end = Offset(1000f, 700f)
                 )
             )
             .drawBehind {
+                // Sweeping translucent ribbon curves (authentic premium virtual card aesthetic)
+                val wave1 = Path().apply {
+                    moveTo(size.width * 0.42f, 0f)
+                    cubicTo(
+                        size.width * 0.56f, size.height * 0.48f,
+                        size.width * 0.80f, size.height * 0.35f,
+                        size.width, size.height * 0.72f
+                    )
+                    lineTo(size.width, 0f)
+                    close()
+                }
+                drawPath(wave1, color = Color.White.copy(alpha = 0.11f))
+
+                val wave2 = Path().apply {
+                    moveTo(0f, size.height * 0.68f)
+                    cubicTo(
+                        size.width * 0.25f, size.height * 0.46f,
+                        size.width * 0.52f, size.height * 0.94f,
+                        size.width * 0.84f, size.height
+                    )
+                    lineTo(0f, size.height)
+                    close()
+                }
+                drawPath(wave2, color = Color.White.copy(alpha = 0.08f))
+
                 drawCircle(
-                    color = Color.White.copy(alpha = 0.12f),
-                    radius = size.height * 0.65f,
-                    center = Offset(size.width * 0.92f, size.height * 0.14f)
+                    color = Color.White.copy(alpha = 0.14f),
+                    radius = size.height * 0.44f,
+                    center = Offset(size.width * 0.90f, size.height * 0.16f)
                 )
-                drawCircle(
-                    color = Color(0xFF34D399).copy(alpha = 0.14f),
-                    radius = size.height * 0.45f,
-                    center = Offset(size.width * 0.10f, size.height * 0.98f)
-                )
+
+                // Sleek metallic translucent EMV chip mark in top-right area
+                if (showChip) {
+                    val chipW = 34.dp.toPx()
+                    val chipH = 24.dp.toPx()
+                    val chipX = size.width - chipW - 22.dp.toPx()
+                    val chipY = size.height * 0.44f
+                    drawRoundRect(
+                        color = Color.White.copy(alpha = 0.22f),
+                        topLeft = Offset(chipX, chipY),
+                        size = Size(chipW, chipH),
+                        cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
+                    )
+                    drawRoundRect(
+                        color = Color.White.copy(alpha = 0.42f),
+                        topLeft = Offset(chipX, chipY),
+                        size = Size(chipW, chipH),
+                        cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
+                        style = Stroke(width = 1.dp.toPx())
+                    )
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.38f),
+                        start = Offset(chipX + chipW * 0.35f, chipY),
+                        end = Offset(chipX + chipW * 0.35f, chipY + chipH),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.38f),
+                        start = Offset(chipX, chipY + chipH * 0.5f),
+                        end = Offset(chipX + chipW, chipY + chipH * 0.5f),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                }
             }
             .padding(22.dp)
     ) {
@@ -324,6 +468,10 @@ fun PastelIconBox(
     }
 }
 
+/**
+ * Pure-white floating operation tile with soft ambient shadow + pastel icon inside,
+ * directly reproducing Row 3 Col 2 "Operations" tiles on the design sheet.
+ */
 @Composable
 fun OperationPastelTile(
     label: String,
@@ -332,21 +480,45 @@ fun OperationPastelTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val semantics = LocalFintechColors.current
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 4.dp, horizontal = 2.dp),
+            .padding(vertical = 2.dp, horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        PastelIconBox(
-            icon = icon,
-            colors = colors,
-            size = 54.dp,
-            cornerRadius = 16.dp,
-            contentDescription = label
-        )
-        Spacer(modifier = Modifier.height(7.dp))
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.75.dp, semantics.cardBorder),
+            modifier = Modifier
+                .size(58.dp)
+                .shadow(
+                    elevation = 12.dp,
+                    shape = RoundedCornerShape(16.dp),
+                    ambientColor = Color(0x146C4DF6),
+                    spotColor = Color(0x1C6C4DF6)
+                )
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(colors.bg),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = label,
+                        tint = colors.fg,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
@@ -374,6 +546,28 @@ fun platformVisuals(platform: String): Pair<ImageVector, PastelTileColors> {
 }
 
 @Composable
+fun PlatformIconBadge(
+    platform: String,
+    size: Dp = 46.dp,
+    cornerRadius: Dp = 14.dp,
+    modifier: Modifier = Modifier
+) {
+    val (_, pastel) = platformVisuals(platform)
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(RoundedCornerShape(cornerRadius))
+            .background(pastel.bg),
+        contentAlignment = Alignment.Center
+    ) {
+        PlatformBrandGlyph(
+            platform = platform,
+            size = size * 0.56f
+        )
+    }
+}
+
+@Composable
 fun AmountPill(
     text: String,
     isPositive: Boolean,
@@ -389,7 +583,7 @@ fun AmountPill(
             text = text,
             style = TabularMoneyStyle,
             color = if (isPositive) semantics.success else semantics.danger,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
             maxLines = 1
         )
     }
@@ -509,7 +703,8 @@ fun SectionHeader(
 }
 
 /**
- * Centered white "Done!" Completion Modal inspired by Row 3 Col 4 & Row 4 Col 4 of the design sheet.
+ * Centered white "Done!" Completion Modal featuring bespoke editorial illustration,
+ * modeled directly on Row 3 Col 4 & Row 4 Col 4 of the design sheet.
  */
 @Composable
 fun CompletionModalDialog(
@@ -518,10 +713,9 @@ fun CompletionModalDialog(
     buttonLabel: String = "Back to Home",
     onDismiss: () -> Unit
 ) {
-    val semantics = LocalFintechColors.current
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(26.dp),
+            shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             modifier = Modifier.fillMaxWidth()
@@ -529,24 +723,18 @@ fun CompletionModalDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 28.dp),
+                    .padding(horizontal = 24.dp, vertical = 26.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
+                Image(
+                    painter = painterResource(id = R.drawable.img_loop_order_done_1796534768139),
+                    contentDescription = "Order completed illustration",
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier
-                        .size(72.dp)
-                        .clip(CircleShape)
-                        .background(semantics.pastelViolet.bg),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = "Success",
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(40.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.height(16.dp))
+                        .size(136.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                )
+                Spacer(modifier = Modifier.height(14.dp))
                 Text(
                     text = "Done!",
                     style = MaterialTheme.typography.labelLarge,
@@ -593,11 +781,11 @@ fun LoopDonutChart(
 ) {
     val trackColor = LocalFintechColors.current.subtleSurface
     Box(
-        modifier = modifier.size(184.dp),
+        modifier = modifier.size(188.dp),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(176.dp)) {
-            val strokeWidth = 24.dp.toPx()
+        Canvas(modifier = Modifier.size(180.dp)) {
+            val strokeWidth = 25.dp.toPx()
             val inset = strokeWidth / 2f
             val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
             val topLeft = Offset(inset, inset)
@@ -654,17 +842,17 @@ fun EmptyStateCard(
     modifier: Modifier = Modifier
 ) {
     val semantics = LocalFintechColors.current
-    FintechCard(modifier = modifier.fillMaxWidth()) {
+    FloatingWhiteCard(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 18.dp),
+                .padding(horizontal = 20.dp, vertical = 26.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             PastelIconBox(
                 icon = icon,
                 colors = semantics.pastelViolet,
-                size = 56.dp,
+                size = 58.dp,
                 cornerRadius = 18.dp,
                 contentDescription = title
             )
@@ -674,7 +862,7 @@ fun EmptyStateCard(
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
@@ -682,11 +870,11 @@ fun EmptyStateCard(
                 textAlign = TextAlign.Center
             )
             if (actionLabel != null && onAction != null) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
                 LoopPrimaryButton(
                     text = actionLabel,
                     onClick = onAction,
-                    modifier = Modifier.fillMaxWidth(0.7f)
+                    modifier = Modifier.fillMaxWidth(0.72f)
                 )
             }
         }
@@ -782,9 +970,16 @@ fun ThemeCycleButton(
     Surface(
         onClick = onCycleTheme,
         shape = CircleShape,
-        color = semantics.subtleSurface,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(0.75.dp, semantics.cardBorder),
         modifier = modifier
             .size(40.dp)
+            .shadow(
+                elevation = 8.dp,
+                shape = CircleShape,
+                ambientColor = Color(0x146C4DF6),
+                spotColor = Color(0x1A6C4DF6)
+            )
             .testTag("theme_toggle_button")
     ) {
         Box(contentAlignment = Alignment.Center) {
