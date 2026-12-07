@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.People
-import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -322,7 +322,7 @@ fun AdminDashboardScreen(
                         if (state.adminOrders.isEmpty()) {
                             item {
                                 EmptyStateCard(
-                                    icon = Icons.Outlined.ReceiptLong,
+                                    icon = Icons.AutoMirrored.Outlined.ReceiptLong,
                                     title = "No Panel Orders Loaded",
                                     description = "Refresh to pull the latest orders from BoostUp GH."
                                 )

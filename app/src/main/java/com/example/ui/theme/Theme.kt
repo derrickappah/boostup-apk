@@ -16,58 +16,58 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.example.data.model.ThemeMode
 
-private val LightLoopColorScheme = lightColorScheme(
-    primary = LoopViolet,
+private val LightLedgerColorScheme = lightColorScheme(
+    primary = ForestEmerald,
     onPrimary = Color.White,
-    primaryContainer = LoopVioletSoft,
-    onPrimaryContainer = LoopVioletOnSoft,
-    secondary = Color(0xFF10B981),
+    primaryContainer = ForestEmeraldSoft,
+    onPrimaryContainer = ForestEmeraldOnSoft,
+    secondary = BurnishedGold,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE8FBF3),
-    onSecondaryContainer = Color(0xFF065F46),
-    background = LoopLightBg,
-    onBackground = LoopLightInk,
-    surface = LoopLightSurface,
-    onSurface = LoopLightInk,
-    surfaceVariant = LoopLightSurfaceSubtle,
-    onSurfaceVariant = LoopLightInkMuted,
-    outline = LoopLightOutline,
-    outlineVariant = LoopLightDivider,
-    error = Color(0xFFF43F5E),
+    secondaryContainer = BurnishedGoldSoft,
+    onSecondaryContainer = BurnishedGoldOnSoft,
+    background = LedgerLightBg,
+    onBackground = LedgerLightInk,
+    surface = LedgerLightSurface,
+    onSurface = LedgerLightInk,
+    surfaceVariant = LedgerLightSurfaceSubtle,
+    onSurfaceVariant = LedgerLightInkMuted,
+    outline = LedgerLightOutline,
+    outlineVariant = LedgerLightDivider,
+    error = Color(0xFFC83745),
     onError = Color.White,
-    errorContainer = Color(0xFFFFEEF1),
-    onErrorContainer = Color(0xFFBE123C)
+    errorContainer = Color(0xFFFDECEE),
+    onErrorContainer = Color(0xFF8F1D28)
 )
 
-private val DarkLoopColorScheme = darkColorScheme(
-    primary = LoopDarkViolet,
-    onPrimary = Color.White,
-    primaryContainer = LoopDarkVioletSoft,
-    onPrimaryContainer = Color(0xFFDCD4FF),
-    secondary = Color(0xFF34D399),
-    onSecondary = Color(0xFF042F2E),
-    secondaryContainer = Color(0xFF123027),
-    onSecondaryContainer = Color(0xFFA7F3D0),
-    background = LoopDarkBg,
-    onBackground = LoopDarkInk,
-    surface = LoopDarkSurface,
-    onSurface = LoopDarkInk,
-    surfaceVariant = LoopDarkSurfaceSubtle,
-    onSurfaceVariant = LoopDarkInkMuted,
-    outline = LoopDarkOutline,
-    outlineVariant = LoopDarkDivider,
-    error = Color(0xFFFB7185),
-    onError = Color(0xFF4C0519),
-    errorContainer = Color(0xFF3A1522),
-    onErrorContainer = Color(0xFFFDA4AF)
+private val DarkLedgerColorScheme = darkColorScheme(
+    primary = MintEmerald,
+    onPrimary = Color(0xFF072119),
+    primaryContainer = MintEmeraldSoft,
+    onPrimaryContainer = Color(0xFFA7F3D0),
+    secondary = WarmAmberGold,
+    onSecondary = Color(0xFF261A04),
+    secondaryContainer = WarmAmberGoldSoft,
+    onSecondaryContainer = Color(0xFFFCE0A2),
+    background = LedgerDarkBg,
+    onBackground = LedgerDarkInk,
+    surface = LedgerDarkSurface,
+    onSurface = LedgerDarkInk,
+    surfaceVariant = LedgerDarkSurfaceSubtle,
+    onSurfaceVariant = LedgerDarkInkMuted,
+    outline = LedgerDarkOutline,
+    outlineVariant = LedgerDarkDivider,
+    error = Color(0xFFF46A76),
+    onError = Color(0xFF3A0910),
+    errorContainer = Color(0xFF331518),
+    onErrorContainer = Color(0xFFFFB4BC)
 )
 
-private val LoopShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
+private val LedgerShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),
     medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(24.dp)
 )
 
 @Composable
@@ -80,7 +80,7 @@ fun BoostUpTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
-    val colorScheme = if (isDark) DarkLoopColorScheme else LightLoopColorScheme
+    val colorScheme = if (isDark) DarkLedgerColorScheme else LightLedgerColorScheme
     val semantics = if (isDark) DarkFintechSemantics else LightFintechSemantics
 
     val view = LocalView.current
@@ -97,7 +97,7 @@ fun BoostUpTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
-            shapes = LoopShapes,
+            shapes = LedgerShapes,
             content = content
         )
     }

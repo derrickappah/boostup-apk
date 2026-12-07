@@ -31,13 +31,18 @@ import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
+import com.example.ui.theme.BoostUpMotion
+import com.example.ui.theme.tactilePress
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -67,7 +72,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +83,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.network.SecurityValidators
 import com.example.ui.components.BoostUpLogoMark
+import com.example.ui.components.CustomNav3DIcon
 import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.HomeDashboardScreen
@@ -96,7 +102,7 @@ enum class BoostUpTab(
     val unselectedIcon: ImageVector
 ) {
     HOME("home", "Home", Icons.Filled.Home, Icons.Outlined.Home),
-    HISTORY("orders_history", "Orders", Icons.Filled.ReceiptLong, Icons.Outlined.ReceiptLong),
+    HISTORY("orders_history", "Orders", Icons.AutoMirrored.Filled.ReceiptLong, Icons.AutoMirrored.Outlined.ReceiptLong),
     ORDER("order_hub", "Boost", Icons.Filled.Bolt, Icons.Outlined.Bolt),
     WALLET("wallet", "Wallet", Icons.Filled.AccountBalanceWallet, Icons.Outlined.AccountBalanceWallet),
     SUPPORT("support", "Support", Icons.Filled.SupportAgent, Icons.Outlined.SupportAgent),
@@ -256,9 +262,10 @@ fun BoostUpAppRoot(viewModel: BoostUpViewModel) {
                                         }
                                     },
                                     icon = {
-                                        Icon(
-                                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                            contentDescription = tab.label
+                                        CustomNav3DIcon(
+                                            tab = tab,
+                                            selected = selected,
+                                            size = 28.dp
                                         )
                                     },
                                     label = { Text(tab.label) },
@@ -293,7 +300,12 @@ fun BoostUpAppRoot(viewModel: BoostUpViewModel) {
                                 .fillMaxSize()
                                 .padding(innerPadding)
                         ) {
-                            when (currentTab) {
+                            Crossfade(
+                                targetState = currentTab,
+                                animationSpec = BoostUpMotion.easeOutTween(BoostUpMotion.DURATION_FAST_MS),
+                                label = "main_tab_crossfade"
+                            ) { activeTab ->
+                            when (activeTab) {
                                 BoostUpTab.HOME -> HomeDashboardScreen(
                                     state = state,
                                     onOpenOrderFlow = { platform, mode ->
@@ -365,6 +377,7 @@ fun BoostUpAppRoot(viewModel: BoostUpViewModel) {
                                     onAdjustUserBalance = viewModel::adminAdjustUserBalance
                                 )
                             }
+                            }
                         }
                     }
                 }
@@ -386,13 +399,7 @@ private fun LoopBottomDock(
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
-        modifier = Modifier
-            .fillMaxWidth()
-            .shadow(
-                elevation = 18.dp,
-                ambientColor = Color(0x146C4DF6),
-                spotColor = Color(0x1C6C4DF6)
-            )
+        modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
@@ -403,67 +410,25 @@ private fun LoopBottomDock(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(68.dp)
-                    .padding(horizontal = 8.dp),
+                    .height(62.dp)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceAround
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                DockTabItem(
-                    tab = BoostUpTab.HOME,
-                    selected = currentTab == BoostUpTab.HOME,
-                    onClick = { onSelectTab(BoostUpTab.HOME) },
-                    modifier = Modifier.weight(1f)
-                )
-                DockTabItem(
-                    tab = BoostUpTab.HISTORY,
-                    selected = currentTab == BoostUpTab.HISTORY,
-                    onClick = { onSelectTab(BoostUpTab.HISTORY) },
-                    modifier = Modifier.weight(1f)
-                )
-
-                // Centered Electric-Violet Quick-Order Action Button
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val isOrderSelected = currentTab == BoostUpTab.ORDER
-                    Surface(
-                        onClick = { onSelectTab(BoostUpTab.ORDER) },
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .size(50.dp)
-                            .shadow(
-                                elevation = if (isOrderSelected) 12.dp else 8.dp,
-                                shape = RoundedCornerShape(16.dp),
-                                ambientColor = MaterialTheme.colorScheme.primary,
-                                spotColor = MaterialTheme.colorScheme.primary
-                            )
-                            .testTag("nav_${BoostUpTab.ORDER.route}")
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Filled.Bolt,
-                                contentDescription = "New Boost Order",
-                                tint = Color.White,
-                                modifier = Modifier.size(26.dp)
-                            )
-                        }
-                    }
+                listOf(
+                    BoostUpTab.HOME,
+                    BoostUpTab.HISTORY,
+                    BoostUpTab.ORDER,
+                    BoostUpTab.WALLET,
+                    BoostUpTab.SUPPORT
+                ).forEach { tab ->
+                    DockTabItem(
+                        tab = tab,
+                        selected = currentTab == tab,
+                        onClick = { onSelectTab(tab) },
+                        modifier = Modifier.weight(1f)
+                    )
                 }
-
-                DockTabItem(
-                    tab = BoostUpTab.WALLET,
-                    selected = currentTab == BoostUpTab.WALLET,
-                    onClick = { onSelectTab(BoostUpTab.WALLET) },
-                    modifier = Modifier.weight(1f)
-                )
-                DockTabItem(
-                    tab = BoostUpTab.SUPPORT,
-                    selected = currentTab == BoostUpTab.SUPPORT,
-                    onClick = { onSelectTab(BoostUpTab.SUPPORT) },
-                    modifier = Modifier.weight(1f)
-                )
             }
         }
     }
@@ -477,12 +442,27 @@ private fun DockTabItem(
     modifier: Modifier = Modifier
 ) {
     val activeColor = MaterialTheme.colorScheme.primary
-    val inactiveColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
+    val inactiveColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) activeColor else inactiveColor,
+        animationSpec = BoostUpMotion.easeOutTween(BoostUpMotion.DURATION_FAST_MS),
+        label = "dock_tab_color"
+    )
+    val pillBg by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        animationSpec = BoostUpMotion.easeInOutTween(BoostUpMotion.DURATION_STANDARD_MS),
+        label = "dock_pill_bg"
+    )
+    val interactionSource = remember { MutableInteractionSource() }
     Column(
         modifier = modifier
-            .height(56.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .fillMaxHeight()
+            .tactilePress(interactionSource, pressedScale = 0.96f)
+            .clip(RoundedCornerShape(12.dp))
+            .background(pillBg)
             .clickable(
+                interactionSource = interactionSource,
+                indication = null,
                 role = Role.Tab,
                 onClick = onClick
             )
@@ -490,18 +470,17 @@ private fun DockTabItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(
-            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-            contentDescription = tab.label,
-            tint = if (selected) activeColor else inactiveColor,
-            modifier = Modifier.size(23.dp)
+        CustomNav3DIcon(
+            tab = tab,
+            selected = selected,
+            size = 26.dp
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = tab.label,
             style = MaterialTheme.typography.labelSmall,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            color = if (selected) activeColor else inactiveColor,
+            fontWeight = FontWeight.SemiBold,
+            color = contentColor,
             maxLines = 1
         )
     }

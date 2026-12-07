@@ -4,33 +4,40 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Light Design-Sheet Palette (Pure Crisp White + Electric Violet #6C4DF6)
-val LoopLightBg = Color(0xFFFFFFFF)
-val LoopLightSurface = Color(0xFFFFFFFF)
-val LoopLightSurfaceSubtle = Color(0xFFF6F7FB)
-val LoopLightInputFill = Color(0xFFF5F6FA)
-val LoopLightDivider = Color(0xFFF0F1F6)
-val LoopLightOutline = Color(0xFFE6E8F0)
-val LoopLightInk = Color(0xFF1A1D29)
-val LoopLightInkMuted = Color(0xFF8C93A3)
+// Accra Kinetic Ledger — Light Palette (Warm Alabaster + Deep Forest Emerald + Burnished Gold)
+val LedgerLightBg = Color(0xFFF7F5F0)
+val LedgerLightSurface = Color(0xFFFFFFFF)
+val LedgerLightSurfaceSubtle = Color(0xFFEFECE4)
+val LedgerLightInputFill = Color(0xFFFBF9F5)
+val LedgerLightDivider = Color(0xFFEBE7DD)
+val LedgerLightOutline = Color(0xFFE0DACD)
+val LedgerLightInk = Color(0xFF141311)
+val LedgerLightInkMuted = Color(0xFF6B665E)
 
-val LoopViolet = Color(0xFF6C4DF6)
-val LoopVioletDeep = Color(0xFF5638E3)
-val LoopVioletLight = Color(0xFF866BFF)
-val LoopVioletSoft = Color(0xFFF1EDFF)
-val LoopVioletOnSoft = Color(0xFF4F34D4)
+val ForestEmerald = Color(0xFF0D5C46)
+val ForestEmeraldDeep = Color(0xFF093E30)
+val ForestEmeraldLight = Color(0xFF157A5E)
+val ForestEmeraldSoft = Color(0xFFE6F4EF)
+val ForestEmeraldOnSoft = Color(0xFF094232)
 
-// Dark Optional Mode (Deep Obsidian + Luminous Violet)
-val LoopDarkBg = Color(0xFF0C0E16)
-val LoopDarkSurface = Color(0xFF141824)
-val LoopDarkSurfaceSubtle = Color(0xFF1B2030)
-val LoopDarkInputFill = Color(0xFF1A1F2E)
-val LoopDarkDivider = Color(0xFF23293B)
-val LoopDarkOutline = Color(0xFF2B3247)
-val LoopDarkInk = Color(0xFFF8FAFC)
-val LoopDarkInkMuted = Color(0xFF94A0B8)
-val LoopDarkViolet = Color(0xFF7C5CFF)
-val LoopDarkVioletSoft = Color(0xFF251E4A)
+val BurnishedGold = Color(0xFFD48C17)
+val BurnishedGoldSoft = Color(0xFFFDF3E1)
+val BurnishedGoldOnSoft = Color(0xFF7D4F06)
+
+// Accra Kinetic Ledger — Dark Palette (Obsidian Charcoal + Mint Emerald + Warm Amber Gold)
+val LedgerDarkBg = Color(0xFF0E0F0E)
+val LedgerDarkSurface = Color(0xFF161816)
+val LedgerDarkSurfaceSubtle = Color(0xFF1F221F)
+val LedgerDarkInputFill = Color(0xFF1A1D1A)
+val LedgerDarkDivider = Color(0xFF252925)
+val LedgerDarkOutline = Color(0xFF2E332E)
+val LedgerDarkInk = Color(0xFFF5F3EE)
+val LedgerDarkInkMuted = Color(0xFF9A968E)
+
+val MintEmerald = Color(0xFF2DD4A0)
+val MintEmeraldSoft = Color(0xFF102D24)
+val WarmAmberGold = Color(0xFFF2B23E)
+val WarmAmberGoldSoft = Color(0xFF2E2310)
 
 @Immutable
 data class PastelTileColors(
@@ -65,53 +72,53 @@ data class FintechSemanticColors(
 )
 
 val LightFintechSemantics = FintechSemanticColors(
-    success = Color(0xFF10B981),
-    successContainer = Color(0xFFE8FBF3),
-    warning = Color(0xFFF59E0B),
-    warningContainer = Color(0xFFFFF4E5),
-    info = Color(0xFF3B82F6),
-    infoContainer = Color(0xFFEAF4FF),
-    danger = Color(0xFFF43F5E),
-    dangerContainer = Color(0xFFFFEEF1),
-    cardBorder = Color(0xFFECEEF5),
-    divider = LoopLightDivider,
-    subtleSurface = LoopLightSurfaceSubtle,
-    inputFill = LoopLightInputFill,
-    heroStart = Color(0xFF8163FF),
-    heroMid = Color(0xFF6C4DF6),
-    heroEnd = Color(0xFF5334DF),
-    heroAccent = Color(0xFF34D399),
-    pastelViolet = PastelTileColors(Color(0xFFF1EDFF), Color(0xFF6C4DF6)),
-    pastelMint = PastelTileColors(Color(0xFFE8FBF3), Color(0xFF10B981)),
-    pastelSky = PastelTileColors(Color(0xFFEAF4FF), Color(0xFF2563EB)),
-    pastelPeach = PastelTileColors(Color(0xFFFFF3E6), Color(0xFFF97316)),
-    pastelRose = PastelTileColors(Color(0xFFFFEBF0), Color(0xFFEC4899)),
-    pastelCyan = PastelTileColors(Color(0xFFE6F8FA), Color(0xFF06B6D4))
+    success = Color(0xFF0D7A56),
+    successContainer = Color(0xFFE6F5EE),
+    warning = Color(0xFFC27B0E),
+    warningContainer = Color(0xFFFDF3E1),
+    info = Color(0xFF245EA8),
+    infoContainer = Color(0xFFEBF2FC),
+    danger = Color(0xFFC83745),
+    dangerContainer = Color(0xFFFDECEE),
+    cardBorder = Color(0xFFE6E1D6),
+    divider = LedgerLightDivider,
+    subtleSurface = LedgerLightSurfaceSubtle,
+    inputFill = LedgerLightInputFill,
+    heroStart = Color(0xFF116B52),
+    heroMid = Color(0xFF0D5C46),
+    heroEnd = Color(0xFF08392B),
+    heroAccent = BurnishedGold,
+    pastelViolet = PastelTileColors(Color(0xFFE6F4EF), Color(0xFF0D5C46)),
+    pastelMint = PastelTileColors(Color(0xFFE6F5EE), Color(0xFF0D7A56)),
+    pastelSky = PastelTileColors(Color(0xFFEBF2FC), Color(0xFF245EA8)),
+    pastelPeach = PastelTileColors(Color(0xFFFDF3E1), Color(0xFFC27B0E)),
+    pastelRose = PastelTileColors(Color(0xFFFDECEE), Color(0xFFC83745)),
+    pastelCyan = PastelTileColors(Color(0xFFE7F5F4), Color(0xFF0F766E))
 )
 
 val DarkFintechSemantics = FintechSemanticColors(
-    success = Color(0xFF34D399),
-    successContainer = Color(0xFF102E26),
-    warning = Color(0xFFFBBF24),
-    warningContainer = Color(0xFF33260F),
-    info = Color(0xFF60A5FA),
-    infoContainer = Color(0xFF132540),
-    danger = Color(0xFFFB7185),
-    dangerContainer = Color(0xFF3A1522),
-    cardBorder = Color(0xFF242B3D),
-    divider = LoopDarkDivider,
-    subtleSurface = LoopDarkSurfaceSubtle,
-    inputFill = LoopDarkInputFill,
-    heroStart = Color(0xFF7B5CFF),
-    heroMid = Color(0xFF6142EB),
-    heroEnd = Color(0xFF472AC7),
-    heroAccent = Color(0xFF34D399),
-    pastelViolet = PastelTileColors(Color(0xFF251E4A), Color(0xFFA78BFA)),
-    pastelMint = PastelTileColors(Color(0xFF123027), Color(0xFF34D399)),
-    pastelSky = PastelTileColors(Color(0xFF142742), Color(0xFF60A5FA)),
-    pastelPeach = PastelTileColors(Color(0xFF362213), Color(0xFFFB923C)),
-    pastelRose = PastelTileColors(Color(0xFF381629), Color(0xFFF472B6)),
-    pastelCyan = PastelTileColors(Color(0xFF102D35), Color(0xFF22D3EE))
+    success = Color(0xFF2DD4A0),
+    successContainer = Color(0xFF102D24),
+    warning = Color(0xFFF2B23E),
+    warningContainer = Color(0xFF2E2310),
+    info = Color(0xFF6BA6F2),
+    infoContainer = Color(0xFF13243B),
+    danger = Color(0xFFF46A76),
+    dangerContainer = Color(0xFF331518),
+    cardBorder = Color(0xFF262A26),
+    divider = LedgerDarkDivider,
+    subtleSurface = LedgerDarkSurfaceSubtle,
+    inputFill = LedgerDarkInputFill,
+    heroStart = Color(0xFF135240),
+    heroMid = Color(0xFF0E3F31),
+    heroEnd = Color(0xFF08271E),
+    heroAccent = WarmAmberGold,
+    pastelViolet = PastelTileColors(Color(0xFF102D24), Color(0xFF2DD4A0)),
+    pastelMint = PastelTileColors(Color(0xFF102D24), Color(0xFF2DD4A0)),
+    pastelSky = PastelTileColors(Color(0xFF13243B), Color(0xFF6BA6F2)),
+    pastelPeach = PastelTileColors(Color(0xFF2E2310), Color(0xFFF2B23E)),
+    pastelRose = PastelTileColors(Color(0xFF331518), Color(0xFFF46A76)),
+    pastelCyan = PastelTileColors(Color(0xFF0F2B2A), Color(0xFF2DD4BF))
 )
 
 val LocalFintechColors = staticCompositionLocalOf { LightFintechSemantics }

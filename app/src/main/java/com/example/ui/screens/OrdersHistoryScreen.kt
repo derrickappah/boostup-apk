@@ -21,7 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.Cancel
@@ -204,7 +204,7 @@ fun OrdersHistoryScreen(
                 if (filteredOrders.isEmpty() && !state.isLoadingOrders) {
                     item {
                         EmptyStateCard(
-                            icon = Icons.Outlined.ReceiptLong,
+                            icon = Icons.AutoMirrored.Outlined.ReceiptLong,
                             title = if (state.orders.isEmpty()) "No Orders Yet" else "No Matching Orders",
                             description = if (state.orders.isEmpty()) {
                                 "Your BoostUp GH orders and live delivery counts will appear here."
@@ -224,55 +224,96 @@ fun OrdersHistoryScreen(
                     }
                 }
 
-                // Clean Borderless Statement Rows with Authentic Brand Glyphs
+                // Accra Kinetic Ledger Order Cards with Delivery Progress Bar
                 items(filteredOrders, key = { it.id }) { order ->
-                    Column(
+                    val pct = when {
+                        order.status.equals("completed", true) -> 100
+                        order.quantity > 0 && order.remains != null -> {
+                            (((order.quantity - order.remains).coerceAtLeast(0).toFloat() / order.quantity.toFloat()) * 100f)
+                                .toInt().coerceIn(0, 100)
+                        }
+                        order.status.equals("in progress", true) || order.status.equals("processing", true) -> 35
+                        else -> 0
+                    }
+                    val barColor = when {
+                        order.status.equals("completed", true) -> semantics.success
+                        order.status.equals("canceled", true) || order.status.equals("cancelled", true) -> semantics.danger
+                        order.status.equals("in progress", true) || order.status.equals("processing", true) -> semantics.warning
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+
+                    Surface(
+                        onClick = { selectedOrder = order },
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, semantics.cardBorder),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable { selectedOrder = order }
                             .testTag("order_item_${order.id.take(8)}")
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            PlatformIconBadge(
-                                platform = order.displayPlatform,
-                                size = 46.dp,
-                                cornerRadius = 15.dp
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = order.displayTitle,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = "#${order.id.take(8)} • Qty ${order.quantity} • Rem ${order.remains ?: "-"}",
-                                    style = TabularMonoSmallStyle,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column(horizontalAlignment = Alignment.End) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 10.dp)
+                                ) {
+                                    Text(
+                                        text = "#${order.id.take(8)}",
+                                        style = TabularMonoSmallStyle,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = order.displayTitle,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                                 Text(
                                     text = SecurityValidators.formatGhs(order.totalCost),
                                     style = TabularMoneyStyle,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                            }
+
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(6.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(fraction = (pct / 100f).coerceIn(0f, 1f))
+                                        .height(6.dp)
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(barColor)
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 StatusPill(status = order.status)
+                                Text(
+                                    text = "$pct% delivered",
+                                    style = TabularMonoSmallStyle,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
-                        HorizontalDivider(color = semantics.cardBorder, thickness = 0.7.dp)
                     }
                 }
             }

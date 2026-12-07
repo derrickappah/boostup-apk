@@ -225,33 +225,23 @@ fun WalletScreen(
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Surface(
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = MaterialTheme.colorScheme.surface,
-                            border = BorderStroke(0.75.dp, semantics.cardBorder),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .shadow(
-                                    elevation = 12.dp,
-                                    shape = RoundedCornerShape(20.dp),
-                                    ambientColor = Color(0x146C4DF6),
-                                    spotColor = Color(0x1E6C4DF6)
-                                )
+                            border = BorderStroke(1.dp, semantics.cardBorder),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.img_loop_wallet_topup_1796534769844),
-                                    contentDescription = "Instant wallet top-up illustration",
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .width(108.dp)
-                                        .height(64.dp)
-                                        .clip(RoundedCornerShape(14.dp))
+                                PastelIconBox(
+                                    icon = Icons.Outlined.AccountBalanceWallet,
+                                    colors = semantics.pastelMint,
+                                    size = 44.dp,
+                                    cornerRadius = 12.dp
                                 )
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
@@ -285,14 +275,7 @@ fun WalletScreen(
                                         width = if (chosen) 1.5.dp else 0.75.dp,
                                         color = if (chosen) MaterialTheme.colorScheme.primary else semantics.cardBorder
                                     ),
-                                    modifier = Modifier
-                                        .width(156.dp)
-                                        .shadow(
-                                            elevation = if (chosen) 12.dp else 8.dp,
-                                            shape = RoundedCornerShape(18.dp),
-                                            ambientColor = Color(0x146C4DF6),
-                                            spotColor = Color(0x1C6C4DF6)
-                                        )
+                                    modifier = Modifier.width(156.dp)
                                 ) {
                                     Column(modifier = Modifier.padding(14.dp)) {
                                         Row(
