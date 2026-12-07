@@ -1,6 +1,9 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.getValue
+import com.example.ui.theme.BoostUpMotion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -318,5 +321,62 @@ fun CustomPlatform3DIcon(
                 drawCircle(Color.White, radius = w * 0.22f, center = Offset(w * 0.50f, h * 0.50f), style = Stroke(w * 0.08f))
             }
         }
+    }
+}
+
+/**
+ * Custom 3D beveled squircle hamburger menu icon that smoothly morphs into an X when [isOpen] is true.
+ */
+@Composable
+fun CustomMenu3DIcon(
+    isOpen: Boolean = false,
+    size: Dp = 38.dp,
+    modifier: Modifier = Modifier
+) {
+    val progress by animateFloatAsState(
+        targetValue = if (isOpen) 1f else 0f,
+        animationSpec = BoostUpMotion.easeInOutTween(BoostUpMotion.DURATION_STANDARD_MS),
+        label = "menu_to_x_morph"
+    )
+    Clay3DSquircle(
+        topColor = Color(0xFF157A5E),
+        bottomColor = Color(0xFF08392B),
+        size = size,
+        modifier = modifier
+    ) { w, h ->
+        val shadow = Color.Black.copy(alpha = 0.28f)
+        val dy = h * 0.03f
+        val strokeW = w * 0.085f
+
+        val leftX = w * 0.28f
+        val rightX = w * 0.72f
+        val xLeft = w * 0.32f
+        val xRight = w * 0.68f
+
+        // Top bar -> diagonal \
+        val topStartX = leftX + (xLeft - leftX) * progress
+        val topStartY = h * 0.34f + (h * 0.32f - h * 0.34f) * progress
+        val topEndX = rightX + (xRight - rightX) * progress
+        val topEndY = h * 0.34f + (h * 0.68f - h * 0.34f) * progress
+
+        // Bottom bar -> diagonal /
+        val botStartX = leftX + (xLeft - leftX) * progress
+        val botStartY = h * 0.66f + (h * 0.68f - h * 0.66f) * progress
+        val botEndX = w * 0.58f + (xRight - w * 0.58f) * progress
+        val botEndY = h * 0.66f + (h * 0.32f - h * 0.66f) * progress
+
+        // Middle bar fades & contracts smoothly
+        val midAlpha = (1f - progress * 1.4f).coerceIn(0f, 1f)
+        if (midAlpha > 0.01f) {
+            val midInset = w * 0.12f * progress
+            drawLine(shadow.copy(alpha = 0.28f * midAlpha), Offset(leftX + midInset, h * 0.50f + dy), Offset(rightX - midInset, h * 0.50f + dy), strokeW, StrokeCap.Round)
+            drawLine(Color.White.copy(alpha = midAlpha), Offset(leftX + midInset, h * 0.50f), Offset(rightX - midInset, h * 0.50f), strokeW, StrokeCap.Round)
+        }
+
+        drawLine(shadow, Offset(topStartX, topStartY + dy), Offset(topEndX, topEndY + dy), strokeW, StrokeCap.Round)
+        drawLine(Color.White, Offset(topStartX, topStartY), Offset(topEndX, topEndY), strokeW, StrokeCap.Round)
+
+        drawLine(shadow, Offset(botStartX, botStartY + dy), Offset(botEndX, botEndY + dy), strokeW, StrokeCap.Round)
+        drawLine(Color.White, Offset(botStartX, botStartY), Offset(botEndX, botEndY), strokeW, StrokeCap.Round)
     }
 }

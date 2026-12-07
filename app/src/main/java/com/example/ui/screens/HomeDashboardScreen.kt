@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.model.ThemeMode
 import com.example.data.network.SecurityValidators
+import com.example.ui.components.CustomMenu3DIcon
 import com.example.ui.components.CustomPlatform3DIcon
 import com.example.ui.components.ErrorBanner
 import com.example.ui.components.PurpleBalanceCard
@@ -150,22 +151,23 @@ fun HomeDashboardScreen(
                             )
                         }
 
-                        Surface(
-                            onClick = { showAccountSheet = true },
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primaryContainer,
+                        val menuInteraction = remember { MutableInteractionSource() }
+                        Box(
                             modifier = Modifier
-                                .size(38.dp)
-                                .testTag("home_account_menu_button")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(
-                                    text = initials,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
+                                .tactilePress(menuInteraction, pressedScale = 0.94f)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(
+                                    interactionSource = menuInteraction,
+                                    indication = null,
+                                    onClick = { showAccountSheet = !showAccountSheet }
                                 )
-                            }
+                                .testTag("home_account_menu_button"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CustomMenu3DIcon(
+                                isOpen = showAccountSheet,
+                                size = 38.dp
+                            )
                         }
                     }
                 }
